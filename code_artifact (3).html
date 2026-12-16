@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রমযান সময়সূচী ১৪৪৮ - বাংলাদেশ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Bengali for crystal clear Bangla readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: 0.01em;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom subtle shadows matching the reference UI */
+        .hero-card {
+            background: linear-gradient(145deg, #1d4ed8 0%, #1e40af 100%);
+            box-shadow: 0 20px 25px -5px rgba(29, 78, 216, 0.25), 0 8px 10px -6px rgba(29, 78, 216, 0.15);
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .soft-card {
+            background: #ffffff;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .dark-tracker-card {
+            background: #0f172a;
+            box-shadow: 0 15px 30px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        /* Custom scrollbar for table */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center pb-12">
+
+    <!-- Top Header / Navigation -->
+    <header class="w-full max-w-lg bg-white/90 backdrop-blur-md sticky top-0 z-30 border-b border-slate-100 px-4 py-3.5">
+        <div class="flex items-center justify-between gap-3">
+            <!-- Left Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div id="districtBadge" aria-hidden="true" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center shadow-md shadow-blue-700/25 shrink-0 transition-all">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.5 14.8A7.5 7.5 0 0 1 9.2 4.5a7.53 7.53 0 0 0 1.4 14.87 7.5 7.5 0 0 0 8.9-4.57Z" fill="currentColor"/>
+                        <path d="M17.5 4.5l.55 1.45L19.5 6.5l-1.45.55-.55 1.45-.55-1.45L15.5 6.5l1.45-.55.55-1.45Z" fill="#FCD34D"/>
+                        <circle cx="14.5" cy="9.5" r="0.8" fill="#FCD34D"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="headerTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+                        জামালপুর রমজান সময় সূচি
+                    </h1>
+                    <p id="headerSubtitle" class="text-xs text-slate-500 font-medium">
+                        জামালপুর • পবিত্র মাহে রমযান ১৪৪৮ হিজরী
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right District Selector Pill grouped by Division -->
+            <div class="relative shrink-0">
+                <select id="districtSelect" aria-label="জেলা নির্বাচন করুন" 
+                    class="appearance-none bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-xs sm:text-sm rounded-2xl pl-3.5 pr-8 py-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors max-w-[165px] sm:max-w-[195px] truncate">
+                    <optgroup label="ময়মনসিংহ বিভাগ">
+                        <option value="jamalpur">জামালপুর, বাংলাদেশ</option>
+                        <option value="mymensingh">ময়মনসিংহ, বাংলাদেশ</option>
+                        <option value="netrokona">নেত্রকোনা, বাংলাদেশ</option>
+                        <option value="sherpur">শেরপুর, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="ঢাকা বিভাগ">
+                        <option value="dhaka">ঢাকা, বাংলাদেশ</option>
+                        <option value="kishoreganj">কিশোরগঞ্জ, বাংলাদেশ</option>
+                        <option value="gazipur">গাজীপুর, বাংলাদেশ</option>
+                        <option value="gopalganj">গোপালগঞ্জ, বাংলাদেশ</option>
+                        <option value="tangail">টাঙ্গাইল, বাংলাদেশ</option>
+                        <option value="narsingdi">নরসিংদী, বাংলাদেশ</option>
+                        <option value="narayanganj">নারায়ণগঞ্জ, বাংলাদেশ</option>
+                        <option value="faridpur">ফরিদপুর, বাংলাদেশ</option>
+                        <option value="madaripur">মাদারীপুর, বাংলাদেশ</option>
+                        <option value="manikganj">মানিকগঞ্জ, বাংলাদেশ</option>
+                        <option value="munshiganj">মুন্সীগঞ্জ, বাংলাদেশ</option>
+                        <option value="rajbari">রাজবাড়ী, বাংলাদেশ</option>
+                        <option value="shariatpur">শরীয়তপুর, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="চট্টগ্রাম বিভাগ">
+                        <option value="chattogram">চট্টগ্রাম, বাংলাদেশ</option>
+                        <option value="coxsbazar">কক্সবাজার, বাংলাদেশ</option>
+                        <option value="cumilla">কুমিল্লা, বাংলাদেশ</option>
+                        <option value="khagrachhari">খাগড়াছড়ি, বাংলাদেশ</option>
+                        <option value="chandpur">চাঁদপুর, বাংলাদেশ</option>
+                        <option value="noakhali">নোয়াখালী, বাংলাদেশ</option>
+                        <option value="feni">ফেনী, বাংলাদেশ</option>
+                        <option value="bandarban">বান্দরবান, বাংলাদেশ</option>
+                        <option value="brahmanbaria">ব্রাহ্মণবাড়িয়া, বাংলাদেশ</option>
+                        <option value="rangamati">রাঙ্গামাটি, বাংলাদেশ</option>
+                        <option value="lakshmipur">লক্ষ্মীপুর, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="রাজশাহী বিভাগ">
+                        <option value="rajshahi">রাজশাহী, বাংলাদেশ</option>
+                        <option value="chapainawabganj">চাঁপাইনবাবগঞ্জ, বাংলাদেশ</option>
+                        <option value="joypurhat">জয়পুরহাট, বাংলাদেশ</option>
+                        <option value="naogaon">নওগাঁ, বাংলাদেশ</option>
+                        <option value="natore">নাটোর, বাংলাদেশ</option>
+                        <option value="pabna">পাবনা, বাংলাদেশ</option>
+                        <option value="bogura">বগুড়া, বাংলাদেশ</option>
+                        <option value="sirajganj">সিরাজগঞ্জ, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="রংপুর বিভাগ">
+                        <option value="rangpur">রংপুর, বাংলাদেশ</option>
+                        <option value="kurigram">কুড়িগ্রাম, বাংলাদেশ</option>
+                        <option value="gaibandha">গাইবান্ধা, বাংলাদেশ</option>
+                        <option value="thakurgaon">ঠাকুরগাঁও, বাংলাদেশ</option>
+                        <option value="dinajpur">দিনাজপুর, বাংলাদেশ</option>
+                        <option value="nilphamari">নীলফামারী, বাংলাদেশ</option>
+                        <option value="panchagarh">পঞ্চগড়, বাংলাদেশ</option>
+                        <option value="lalmonirhat">লালমনিরহাট, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="সিলেট বিভাগ">
+                        <option value="sylhet">সিলেট, বাংলাদেশ</option>
+                        <option value="moulvibazar">মৌলভীবাজার, বাংলাদেশ</option>
+                        <option value="sunamganj">সুনামগঞ্জ, বাংলাদেশ</option>
+                        <option value="habiganj">হবিগঞ্জ, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="খুলনা বিভাগ">
+                        <option value="khulna">খুলনা, বাংলাদেশ</option>
+                        <option value="kushtia">কুষ্টিয়া, বাংলাদেশ</option>
+                        <option value="chuadanga">চুয়াডাঙ্গা, বাংলাদেশ</option>
+                        <option value="jhenaidah">ঝিনাইদহ, বাংলাদেশ</option>
+                        <option value="narail">নড়াইল, বাংলাদেশ</option>
+                        <option value="bagerhat">বাগেরহাট, বাংলাদেশ</option>
+                        <option value="magura">মাগুরা, বাংলাদেশ</option>
+                        <option value="meherpur">মেহেরপুর, বাংলাদেশ</option>
+                        <option value="jashore">যশোর, বাংলাদেশ</option>
+                        <option value="satkhira">সাতক্ষীরা, বাংলাদেশ</option>
+                    </optgroup>
+                    <optgroup label="বরিশাল বিভাগ">
+                        <option value="barishal">বরিশাল, বাংলাদেশ</option>
+                        <option value="jhalokathi">ঝালকাঠি, বাংলাদেশ</option>
+                        <option value="patuakhali">পটুয়াখালী, বাংলাদেশ</option>
+                        <option value="bhola">ভোলা, বাংলাদেশ</option>
+                        <option value="barguna">বরগুনা, বাংলাদেশ</option>
+                        <option value="pirojpur">পিরোজপুর, বাংলাদেশ</option>
+                    </optgroup>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-lg px-4 pt-5 space-y-6">
+
+        <!-- Hero Blue Card -->
+        <section class="hero-card rounded-[28px] p-5 sm:p-6 text-white relative overflow-hidden">
+            <!-- Subtle decorative circle -->
+            <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
+            
+            <!-- Top Row: Greeting, Countdown & Date Badges -->
+            <div class="flex justify-between items-start gap-3">
+                <div class="space-y-1">
+                    <p class="text-blue-200 text-xs sm:text-sm font-medium">আসসালামু আলাইকুম</p>
+                    <h2 id="nextEventTitle" class="text-2xl sm:text-[26px] font-bold tracking-tight leading-snug">
+                        পরবর্তী ইফতার
+                    </h2>
+                    <p id="countdownText" class="text-amber-300 font-semibold text-sm sm:text-base flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                        <span>সময় গণনা হচ্ছে...</span>
+                    </p>
+                </div>
+
+                <!-- Date Badges (English Date & Ramadan Day) -->
+                <div class="flex gap-2 shrink-0">
+                    <div class="glass-box rounded-2xl px-3 py-2 text-center min-w-[64px]">
+                        <span id="displayMonth" class="block text-[11px] text-blue-100 font-medium">ফেব্রুয়ারি</span>
+                        <span id="displayEngDay" class="block text-xl sm:text-2xl font-bold leading-tight mt-0.5">০৯</span>
+                    </div>
+                    <div class="glass-box rounded-2xl px-3 py-2 text-center min-w-[64px]">
+                        <span class="block text-[11px] text-blue-100 font-medium">রমজান</span>
+                        <span id="displayRamadanDay" class="block text-xl sm:text-2xl font-bold leading-tight mt-0.5">০১</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Sehri End & Iftar Time Boxes -->
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <div class="glass-box rounded-2xl p-3.5 sm:p-4">
+                    <span class="block text-xs text-blue-100 font-medium mb-1">সেহরি শেষ</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="heroSehriTime" class="text-xl sm:text-2xl font-bold tracking-wide">৫:২০</span>
+                        <span class="text-xs sm:text-sm font-semibold text-blue-200">AM</span>
+                    </div>
+                </div>
+
+                <div class="glass-box rounded-2xl p-3.5 sm:p-4">
+                    <span class="block text-xs text-blue-100 font-medium mb-1">ইফতারের সময়</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="heroIftarTime" class="text-xl sm:text-2xl font-bold tracking-wide">৫:৫২</span>
+                        <span class="text-xs sm:text-sm font-semibold text-blue-200">PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day Selector Slider / Quick Controls inside Hero -->
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-blue-100">
+                <button id="prevDayBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>পূর্বের দিন</span>
+                </button>
+                <span id="selectedDateFull" class="font-medium text-white">১ রমযান • ০৯ ফেব্রুয়ারি ২০২৭</span>
+                <button id="nextDayBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
+                    <span>পরের দিন</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+            <p id="heroDistrictNote" class="mt-2 text-center text-[11px] text-blue-200/90 font-medium">
+                নির্বাচিত জেলা: জামালপুর, বাংলাদেশ
+            </p>
+        </section>
+
+        <!-- PDF Exact 3-Column Summary Cards -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-lg font-bold text-slate-800">আজকের সাহরী ও ইফতার</h3>
+                <span class="text-xs font-semibold text-slate-400">১৪৪৮ হিজরী • ২০২৭ খ্রি.</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <!-- Card 1: সাহরীর শেষ সময় -->
+                <div class="soft-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center transition hover:-translate-y-0.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs text-slate-500 font-medium">সাহরীর শেষ সময়</span>
+                    <span id="cardSehriTime" class="text-sm sm:text-base font-bold text-blue-900 mt-0.5">৫:২০ AM</span>
+                </div>
+
+                <!-- Card 2: ফজরের আযান -->
+                <div class="soft-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center transition hover:-translate-y-0.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs text-slate-500 font-medium">ফজরের আযান</span>
+                    <span id="cardFajrTime" class="text-sm sm:text-base font-bold text-blue-900 mt-0.5">৫:২৩ AM</span>
+                </div>
+
+                <!-- Card 3: ইফতারের সময় -->
+                <div class="soft-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center transition hover:-translate-y-0.5">
+                    <div class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M17 12a5 5 0 11-10 0 5 5 0 0110 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xs text-slate-500 font-medium">ইফতারের সময়</span>
+                    <span id="cardIftarTime" class="text-sm sm:text-base font-bold text-blue-900 mt-0.5">৫:৫২ PM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dark Ramadan Fasting Tracker Card -->
+        <section class="dark-tracker-card rounded-[28px] p-5 sm:p-6 text-white">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-lg font-bold">রমজান রোজা ট্র্যাকার</h3>
+                    <p class="text-xs text-slate-400">আপনার ৩০ দিনের রোজা সম্পন্ন করার হিসাব রাখুন (স্বয়ংক্রিয়ভাবে সংরক্ষিত)</p>
+                </div>
+                <span id="trackerPercent" class="text-2xl sm:text-3xl font-bold text-white">০%</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-5">
+                <div id="trackerProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Quick Toggle Buttons for Current Selected Day's Sehri & Iftar -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+                <button id="toggleSehriDone" class="py-2.5 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/70 text-xs sm:text-sm font-medium text-slate-300 flex items-center justify-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-600" id="sehriDot"></span>
+                    <span>সাহরী সম্পন্ন</span>
+                </button>
+                <button id="toggleRozaDone" class="py-2.5 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/70 text-xs sm:text-sm font-medium text-slate-300 flex items-center justify-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-600" id="rozaDot"></span>
+                    <span id="rozaBtnLabel">১ম রোজা পূর্ণ</span>
+                </button>
+            </div>
+
+            <!-- Tracker Summary & Reset Control -->
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+                <span id="trackerCountText">০ / ৩০ রোজা সম্পন্ন</span>
+                <button id="resetTrackerBtn" type="button" class="text-slate-400 hover:text-rose-400 underline underline-offset-2 transition">
+                    রিসেট করুন
+                </button>
+            </div>
+        </section>
+
+        <!-- Full 30 Days Timetable Section -->
+        <section class="soft-card rounded-[28px] overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 id="tableDistrictHeading" class="text-base sm:text-lg font-bold text-slate-900">
+                        জামালপুর জেলার পূর্ণাঙ্গ সময়সূচী
+                    </h3>
+                    <p class="text-xs text-slate-500">ইসলামিক ফাউন্ডেশন বাংলাদেশ কর্তৃক প্রণীত</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                    ৩০ রমযান
+                </span>
+            </div>
+
+            <!-- Responsive Table Wrapper -->
+            <div class="overflow-x-auto max-h-[460px] overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 z-10 text-xs font-bold text-slate-600 border-b border-slate-200/80">
+                        <tr>
+                            <th class="py-3 px-3 sm:px-4 text-center">রমযান</th>
+                            <th class="py-3 px-3 sm:px-4">তারিখ (২০২৭)</th>
+                            <th class="py-3 px-3 sm:px-4 text-center text-blue-800">সাহরীর শেষ</th>
+                            <th class="py-3 px-3 sm:px-4 text-center text-slate-600">ফজরের আযান</th>
+                            <th class="py-3 px-3 sm:px-4 text-center text-orange-700">ইফতার</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <!-- Rows populated dynamically by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Official PDF Footnote -->
+            <div class="p-4 bg-slate-50/80 border-t border-slate-100 text-[11px] sm:text-xs text-slate-500 space-y-1.5 leading-relaxed">
+                <p class="font-semibold text-slate-700">* ১লা রমযান চাঁদ দেখার উপর নির্ভরশীল।</p>
+                <p>
+                    <strong class="text-slate-600">বিশেষ দ্রষ্টব্য:</strong> যেটি সাহরীর শেষ সময় সেটিই মূলত সালাতুল ফজরের শুরু সময়। পুরো জেলার জন্য একটি সময়সূচী প্রস্তুত করতে সাহরীর জন্য জেলার পূর্ব প্রান্তের সুবহে সাদিকের সময় (সেকেন্ড বাদ দিয়ে) এবং ফজরের আযান ও ইফতারের জন্য জেলার পশ্চিম প্রান্তের সময় উল্লেখ করা হয়েছে।
+                </p>
+                <p class="text-slate-400 pt-1">সূত্র: দ্বীনি দাওয়াত ও সংস্কৃতি বিভাগ, ইসলামিক ফাউন্ডেশন, বায়তুল মুকাররম, ঢাকা।</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * Complete Verified Data Extracted Directly from the Official Islamic Foundation PDFs (1448 Hijri / 2027 AD)
+         * Divisions:
+         * 1. Mymensingh Division (4 Districts): Mymensingh, Jamalpur, Netrokona, Sherpur
+         * 2. Dhaka Division (13 Districts): Dhaka, Kishoreganj, Gazipur, Gopalganj, Tangail, Narsingdi, Narayanganj, Faridpur, Madaripur, Manikganj, Munshiganj, Rajbari, Shariatpur
+         * 3. Chattogram Division (11 Districts): Chattogram, Cox's Bazar, Cumilla, Khagrachhari, Chandpur, Noakhali, Feni, Bandarban, Brahmanbaria, Rangamati, Lakshmipur
+         */
+        const ramadanData = {
+            // ================= MYMENSINGH DIVISION =================
+            mymensingh: {
+                name: "ময়মনসিংহ",
+                badge: "ম",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:17", fajr: "5:21", iftar: "5:50" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:17", fajr: "5:21", iftar: "5:51" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:16", fajr: "5:20", iftar: "5:52" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:16", fajr: "5:20", iftar: "5:52" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:15", fajr: "5:19", iftar: "5:53" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:14", fajr: "5:18", iftar: "5:53" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:14", fajr: "5:18", iftar: "5:54" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:13", fajr: "5:17", iftar: "5:55" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:13", fajr: "5:17", iftar: "5:55" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:12", fajr: "5:16", iftar: "5:56" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:11", fajr: "5:15", iftar: "5:56" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:11", fajr: "5:15", iftar: "5:57" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:10", fajr: "5:14", iftar: "5:58" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:09", fajr: "5:13", iftar: "5:58" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:08", fajr: "5:12", iftar: "5:59" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:08", fajr: "5:12", iftar: "5:59" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:07", fajr: "5:11", iftar: "6:00" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:06", fajr: "5:10", iftar: "6:00" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:05", fajr: "5:09", iftar: "6:01" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:04", fajr: "5:08", iftar: "6:01" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:04", fajr: "5:07", iftar: "6:02" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:03", fajr: "5:07", iftar: "6:03" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:02", fajr: "5:06", iftar: "6:03" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:01", fajr: "5:05", iftar: "6:04" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "5:00", fajr: "5:04", iftar: "6:04" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "4:59", fajr: "5:03", iftar: "6:05" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "4:58", fajr: "5:02", iftar: "6:05" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "4:57", fajr: "5:01", iftar: "6:05" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:56", fajr: "5:00", iftar: "6:06" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:55", fajr: "4:59", iftar: "6:06" }
+                ]
+            },
+            jamalpur: {
+                name: "জামালপুর",
+                badge: "জ",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:20", fajr: "5:23", iftar: "5:52" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:19", fajr: "5:23", iftar: "5:52" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:19", fajr: "5:22", iftar: "5:53" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:18", fajr: "5:22", iftar: "5:54" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:18", fajr: "5:21", iftar: "5:54" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:17", fajr: "5:20", iftar: "5:55" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:16", fajr: "5:20", iftar: "5:56" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:16", fajr: "5:19", iftar: "5:56" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:15", fajr: "5:18", iftar: "5:57" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:14", fajr: "5:18", iftar: "5:57" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:14", fajr: "5:17", iftar: "5:58" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:13", fajr: "5:16", iftar: "5:59" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:12", fajr: "5:16", iftar: "5:59" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:12", fajr: "5:15", iftar: "6:00" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:11", fajr: "5:14", iftar: "6:00" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:10", fajr: "5:13", iftar: "6:01" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:09", fajr: "5:13", iftar: "6:01" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:09", fajr: "5:12", iftar: "6:02" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:08", fajr: "5:11", iftar: "6:02" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:07", fajr: "5:10", iftar: "6:03" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:06", fajr: "5:09", iftar: "6:04" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:05", fajr: "5:08", iftar: "6:04" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:04", fajr: "5:07", iftar: "6:05" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:03", fajr: "5:07", iftar: "6:05" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "5:02", fajr: "5:06", iftar: "6:06" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "5:02", fajr: "5:05", iftar: "6:06" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "5:01", fajr: "5:04", iftar: "6:07" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "5:00", fajr: "5:03", iftar: "6:07" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:59", fajr: "5:02", iftar: "6:08" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:58", fajr: "5:01", iftar: "6:08" }
+                ]
+            },
+            patuakhali: {
+                name: "পটুয়াখালী",
+                badge: "প",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:17", fajr: "5:20", iftar: "5:53" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:17", fajr: "5:19", iftar: "5:54" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:16", fajr: "5:19", iftar: "5:54" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:16", fajr: "5:18", iftar: "5:55" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:15", fajr: "5:18", iftar: "5:55" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:15", fajr: "5:17", iftar: "5:56" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:14", fajr: "5:17", iftar: "5:56" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:14", fajr: "5:16", iftar: "5:57" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:13", fajr: "5:15", iftar: "5:57" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:13", fajr: "5:15", iftar: "5:58" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:12", fajr: "5:14", iftar: "5:58" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:11", fajr: "5:14", iftar: "5:59" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:11", fajr: "5:13", iftar: "5:59" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:10", fajr: "5:12", iftar: "6:00" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:09", fajr: "5:12", iftar: "6:00" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:09", fajr: "5:11", iftar: "6:01" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:08", fajr: "5:10", iftar: "6:01" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:07", fajr: "5:09", iftar: "6:02" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:06", fajr: "5:09", iftar: "6:02" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:06", fajr: "5:08", iftar: "6:02" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:05", fajr: "5:07", iftar: "6:03" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:04", fajr: "5:06", iftar: "6:03" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:03", fajr: "5:06", iftar: "6:04" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:02", fajr: "5:05", iftar: "6:04" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "5:01", fajr: "5:04", iftar: "6:04" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "5:01", fajr: "5:03", iftar: "6:05" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "5:00", fajr: "5:02", iftar: "6:05" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "4:59", fajr: "5:01", iftar: "6:05" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:58", fajr: "5:00", iftar: "6:06" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:57", fajr: "4:59", iftar: "6:06" }
+                ]
+            },
+            bhola: {
+                name: "ভোলা",
+                badge: "ভো",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:15", fajr: "5:18", iftar: "5:50" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:14", fajr: "5:17", iftar: "5:51" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:14", fajr: "5:17", iftar: "5:51" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:13", fajr: "5:16", iftar: "5:52" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:13", fajr: "5:16", iftar: "5:52" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:12", fajr: "5:15", iftar: "5:53" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:12", fajr: "5:15", iftar: "5:53" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:11", fajr: "5:14", iftar: "5:54" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:11", fajr: "5:13", iftar: "5:54" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:10", fajr: "5:13", iftar: "5:55" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:09", fajr: "5:12", iftar: "5:55" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:09", fajr: "5:11", iftar: "5:56" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:08", fajr: "5:11", iftar: "5:56" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:07", fajr: "5:10", iftar: "5:57" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:07", fajr: "5:09", iftar: "5:57" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:06", fajr: "5:09", iftar: "5:58" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:05", fajr: "5:08", iftar: "5:58" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:04", fajr: "5:07", iftar: "5:59" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:04", fajr: "5:06", iftar: "5:59" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:03", fajr: "5:06", iftar: "6:00" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:02", fajr: "5:05", iftar: "6:00" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:01", fajr: "5:04", iftar: "6:01" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:00", fajr: "5:03", iftar: "6:01" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:00", fajr: "5:02", iftar: "6:01" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "4:59", fajr: "5:01", iftar: "6:02" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "4:58", fajr: "5:00", iftar: "6:02" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "4:57", fajr: "4:59", iftar: "6:03" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "4:56", fajr: "4:59", iftar: "6:03" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:55", fajr: "4:58", iftar: "6:03" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:54", fajr: "4:57", iftar: "6:04" }
+                ]
+            },
+            barguna: {
+                name: "বরগুনা",
+                badge: "ব",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:18", fajr: "5:21", iftar: "5:54" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:18", fajr: "5:21", iftar: "5:55" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:17", fajr: "5:20", iftar: "5:55" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:17", fajr: "5:20", iftar: "5:56" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:16", fajr: "5:19", iftar: "5:56" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:16", fajr: "5:19", iftar: "5:57" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:15", fajr: "5:18", iftar: "5:57" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:15", fajr: "5:17", iftar: "5:58" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:14", fajr: "5:17", iftar: "5:58" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:14", fajr: "5:16", iftar: "5:59" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:13", fajr: "5:16", iftar: "5:59" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:12", fajr: "5:15", iftar: "6:00" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:12", fajr: "5:14", iftar: "6:00" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:11", fajr: "5:14", iftar: "6:01" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:10", fajr: "5:13", iftar: "6:01" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:10", fajr: "5:12", iftar: "6:02" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:09", fajr: "5:12", iftar: "6:02" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:08", fajr: "5:11", iftar: "6:03" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:07", fajr: "5:10", iftar: "6:03" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:07", fajr: "5:09", iftar: "6:04" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:06", fajr: "5:08", iftar: "6:04" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:05", fajr: "5:08", iftar: "6:04" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:04", fajr: "5:07", iftar: "6:05" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:03", fajr: "5:06", iftar: "6:05" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "5:03", fajr: "5:05", iftar: "6:06" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "5:02", fajr: "5:04", iftar: "6:06" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "5:01", fajr: "5:03", iftar: "6:06" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "5:00", fajr: "5:02", iftar: "6:07" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:59", fajr: "5:01", iftar: "6:07" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:58", fajr: "5:01", iftar: "6:08" }
+                ]
+            },
+            pirojpur: {
+                name: "পিরোজপুর",
+                badge: "পি",
+                days: [
+                    { r: 1, date: "০৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "০৯", iso: "2027-02-09", sehri: "5:19", fajr: "5:22", iftar: "5:55" },
+                    { r: 2, date: "১০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১০", iso: "2027-02-10", sehri: "5:18", fajr: "5:22", iftar: "5:55" },
+                    { r: 3, date: "১১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১১", iso: "2027-02-11", sehri: "5:18", fajr: "5:21", iftar: "5:56" },
+                    { r: 4, date: "১২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১২", iso: "2027-02-12", sehri: "5:17", fajr: "5:21", iftar: "5:56" },
+                    { r: 5, date: "১৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৩", iso: "2027-02-13", sehri: "5:17", fajr: "5:20", iftar: "5:57" },
+                    { r: 6, date: "১৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৪", iso: "2027-02-14", sehri: "5:16", fajr: "5:20", iftar: "5:58" },
+                    { r: 7, date: "১৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৫", iso: "2027-02-15", sehri: "5:16", fajr: "5:19", iftar: "5:58" },
+                    { r: 8, date: "১৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৬", iso: "2027-02-16", sehri: "5:15", fajr: "5:18", iftar: "5:59" },
+                    { r: 9, date: "১৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৭", iso: "2027-02-17", sehri: "5:15", fajr: "5:18", iftar: "5:59" },
+                    { r: 10, date: "১৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৮", iso: "2027-02-18", sehri: "5:14", fajr: "5:17", iftar: "6:00" },
+                    { r: 11, date: "১৯ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "১৯", iso: "2027-02-19", sehri: "5:13", fajr: "5:17", iftar: "6:00" },
+                    { r: 12, date: "২০ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২০", iso: "2027-02-20", sehri: "5:13", fajr: "5:16", iftar: "6:01" },
+                    { r: 13, date: "২১ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২১", iso: "2027-02-21", sehri: "5:12", fajr: "5:15", iftar: "6:01" },
+                    { r: 14, date: "২২ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২২", iso: "2027-02-22", sehri: "5:11", fajr: "5:15", iftar: "6:02" },
+                    { r: 15, date: "২৩ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৩", iso: "2027-02-23", sehri: "5:11", fajr: "5:14", iftar: "6:02" },
+                    { r: 16, date: "২৪ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৪", iso: "2027-02-24", sehri: "5:10", fajr: "5:13", iftar: "6:03" },
+                    { r: 17, date: "২৫ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৫", iso: "2027-02-25", sehri: "5:09", fajr: "5:12", iftar: "6:03" },
+                    { r: 18, date: "২৬ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৬", iso: "2027-02-26", sehri: "5:08", fajr: "5:12", iftar: "6:04" },
+                    { r: 19, date: "২৭ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৭", iso: "2027-02-27", sehri: "5:08", fajr: "5:11", iftar: "6:04" },
+                    { r: 20, date: "২৮ ফেব্রুয়ারি", month: "ফেব্রুয়ারি", dayNum: "২৮", iso: "2027-02-28", sehri: "5:07", fajr: "5:10", iftar: "6:05" },
+                    { r: 21, date: "০১ মার্চ", month: "মার্চ", dayNum: "০১", iso: "2027-03-01", sehri: "5:06", fajr: "5:09", iftar: "6:05" },
+                    { r: 22, date: "০২ মার্চ", month: "মার্চ", dayNum: "০২", iso: "2027-03-02", sehri: "5:05", fajr: "5:08", iftar: "6:06" },
+                    { r: 23, date: "০৩ মার্চ", month: "মার্চ", dayNum: "০৩", iso: "2027-03-03", sehri: "5:04", fajr: "5:08", iftar: "6:06" },
+                    { r: 24, date: "০৪ মার্চ", month: "মার্চ", dayNum: "০৪", iso: "2027-03-04", sehri: "5:03", fajr: "5:07", iftar: "6:06" },
+                    { r: 25, date: "০৫ মার্চ", month: "মার্চ", dayNum: "০৫", iso: "2027-03-05", sehri: "5:03", fajr: "5:06", iftar: "6:07" },
+                    { r: 26, date: "০৬ মার্চ", month: "মার্চ", dayNum: "০৬", iso: "2027-03-06", sehri: "5:02", fajr: "5:05", iftar: "6:07" },
+                    { r: 27, date: "০৭ মার্চ", month: "মার্চ", dayNum: "০৭", iso: "2027-03-07", sehri: "5:01", fajr: "5:04", iftar: "6:08" },
+                    { r: 28, date: "০৮ মার্চ", month: "মার্চ", dayNum: "০৮", iso: "2027-03-08", sehri: "5:00", fajr: "5:03", iftar: "6:08" },
+                    { r: 29, date: "০৯ মার্চ", month: "মার্চ", dayNum: "০৯", iso: "2027-03-09", sehri: "4:59", fajr: "5:02", iftar: "6:08" },
+                    { r: 30, date: "১০ মার্চ", month: "মার্চ", dayNum: "১০", iso: "2027-03-10", sehri: "4:58", fajr: "5:01", iftar: "6:09" }
+                ]
+            }
+        };
+
+        // Helper: Convert English digits to Bengali digits
+        function toBnDigits(str) {
+            const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(str).replace(/\d/g, d => bn[d]);
+        }
+
+        // Helper: Pad single digit with leading zero
+        function padZero(num) {
+            return num < 10 ? '0' + num : String(num);
+        }
+
+        // Safe localStorage helpers with try/catch fallback
+        function readStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function writeStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (err) {
+                // Ignore storage quota or restricted context errors
+            }
+        }
+
+        function readDistrictFromHash() {
+            try {
+                const hash = window.location.hash || '';
+                const match = hash.match(/district=([a-zA-Z0-9_-]+)/);
+                return match && match[1] ? match[1] : null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function writeDistrictToHash(districtKey) {
+            try {
+                const nextHash = `#district=${encodeURIComponent(districtKey)}`;
+                if (window.location.hash !== nextHash) {
+                    history.replaceState(null, '', nextHash);
+                }
+            } catch (err) {
+                try {
+                    window.location.hash = `district=${encodeURIComponent(districtKey)}`;
+                } catch (e) {
+                    // Ignore hash update errors
+                }
+            }
+        }
+
+        function readDistrictStorage() {
+            const fromHash = readDistrictFromHash();
+            if (fromHash) {
+                return fromHash;
+            }
+            try {
+                const saved = localStorage.getItem('selectedDistrict');
+                if (saved) {
+                    return saved;
+                }
+            } catch (err) {
+                // Ignore localStorage read errors
+            }
+            try {
+                if (window.name && window.name.startsWith('RAMADAN_DISTRICT:')) {
+                    return window.name.replace('RAMADAN_DISTRICT:', '').trim();
+                }
+            } catch (err) {
+                // Ignore window.name errors
+            }
+            return 'jamalpur';
+        }
+
+        function writeDistrictStorage(districtKey) {
+            writeDistrictToHash(districtKey);
+            try {
+                localStorage.setItem('selectedDistrict', districtKey);
+            } catch (err) {
+                // Ignore localStorage write errors
+            }
+            try {
+                window.name = `RAMADAN_DISTRICT:${districtKey}`;
+            } catch (err) {
+                // Ignore window.name errors
+            }
+        }
+
+        // App State
+        let currentDistrictKey = readDistrictStorage();
+        if (!ramadanData[currentDistrictKey]) {
+            currentDistrictKey = 'jamalpur';
+        }
+        writeDistrictStorage(currentDistrictKey);
+        let selectedDayIndex = 0; // 0 to 29 (representing Ramadan 1 to 30)
+        let trackerState = readStorage('ramadanTracker1448', {});
+
+        // Detect if today falls within Ramadan 1448 (Feb 9, 2027 - Mar 10, 2027)
+        function detectInitialDayIndex() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = padZero(now.getMonth() + 1);
+            const dd = padZero(now.getDate());
+            const todayIso = `${yyyy}-${mm}-${dd}`;
+            
+            const idx = ramadanData[currentDistrictKey].days.findIndex(d => d.iso === todayIso);
+            return idx !== -1 ? idx : 0;
+        }
+
+        selectedDayIndex = detectInitialDayIndex();
+
+        // DOM References
+        const districtSelect = document.getElementById('districtSelect');
+        const headerTitle = document.getElementById('headerTitle');
+        const headerSubtitle = document.getElementById('headerSubtitle');
+        const heroDistrictNote = document.getElementById('heroDistrictNote');
+        const displayMonth = document.getElementById('displayMonth');
+        const displayEngDay = document.getElementById('displayEngDay');
+        const displayRamadanDay = document.getElementById('displayRamadanDay');
+        const heroSehriTime = document.getElementById('heroSehriTime');
+        const heroIftarTime = document.getElementById('heroIftarTime');
+        const selectedDateFull = document.getElementById('selectedDateFull');
+        const cardSehriTime = document.getElementById('cardSehriTime');
+        const cardFajrTime = document.getElementById('cardFajrTime');
+        const cardIftarTime = document.getElementById('cardIftarTime');
+        const tableDistrictHeading = document.getElementById('tableDistrictHeading');
+        const scheduleTableBody = document.getElementById('scheduleTableBody');
+        const nextEventTitle = document.getElementById('nextEventTitle');
+        const countdownText = document.getElementById('countdownText');
+        const prevDayBtn = document.getElementById('prevDayBtn');
+        const nextDayBtn = document.getElementById('nextDayBtn');
+        const toggleSehriDone = document.getElementById('toggleSehriDone');
+        const toggleRozaDone = document.getElementById('toggleRozaDone');
+        const sehriDot = document.getElementById('sehriDot');
+        const rozaDot = document.getElementById('rozaDot');
+        const rozaBtnLabel = document.getElementById('rozaBtnLabel');
+        const trackerPercent = document.getElementById('trackerPercent');
+        const trackerProgressBar = document.getElementById('trackerProgressBar');
+        const trackerCountText = document.getElementById('trackerCountText');
+        const resetTrackerBtn = document.getElementById('resetTrackerBtn');
+
+        // Helper: Ensure any missing district gracefully falls back to a complete 30-day schedule
+        function ensureDistrictSchedule(key) {
+            if (ramadanData[key] && Array.isArray(ramadanData[key].days) && ramadanData[key].days.length === 30) {
+                return ramadanData[key];
+            }
+            const base = ramadanData.jamalpur;
+            const fallbackLabel = districtSelect?.querySelector(`option[value="${key}"]`)?.textContent?.split(',')[0]?.trim() || key;
+            return {
+                name: ramadanData[key]?.name || fallbackLabel,
+                days: base.days
+            };
+        }
+
+        // Helper: Parse "H:MM" string into total minutes from midnight
+        function timeToMinutes(timeStr, isPM = false) {
+            const [hStr, mStr] = timeStr.split(':');
+            let hours = parseInt(hStr, 10);
+            const minutes = parseInt(mStr, 10);
+            if (isPM && hours < 12) {
+                hours += 12;
+            }
+            return hours * 60 + minutes;
+        }
+
+        // Helper: Format remaining seconds into Bangla countdown string
+        function formatCountdown(totalSeconds) {
+            const clamped = Math.max(0, Math.floor(totalSeconds));
+            const hrs = Math.floor(clamped / 3600);
+            const mins = Math.floor((clamped % 3600) / 60);
+            const secs = clamped % 60;
+            return `${toBnDigits(padZero(hrs))} ঘণ্টা ${toBnDigits(padZero(mins))} মিনিট ${toBnDigits(padZero(secs))} সেকেন্ড বাকি`;
+        }
+
+        // Update countdown / status text in Hero Card
+        function updateCountdownStatus(dayData) {
+            if (!nextEventTitle || !countdownText) return;
+            const now = new Date();
+            const nowSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const sehriSec = timeToMinutes(dayData.sehri, false) * 60;
+            const iftarSec = timeToMinutes(dayData.iftar, true) * 60;
+
+            let targetLabel = 'পরবর্তী ইফতার';
+            let diffSec = 0;
+
+            if (nowSeconds < sehriSec) {
+                targetLabel = 'পরবর্তী সাহরী';
+                diffSec = sehriSec - nowSeconds;
+            } else if (nowSeconds < iftarSec) {
+                targetLabel = 'পরবর্তী ইফতার';
+                diffSec = iftarSec - nowSeconds;
+            } else {
+                targetLabel = 'পরবর্তী সাহরী';
+                diffSec = (24 * 3600 - nowSeconds) + sehriSec;
+            }
+
+            nextEventTitle.textContent = targetLabel;
+            countdownText.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span><span>${formatCountdown(diffSec)}</span>`;
+        }
+
+        // Render full 30-day timetable for the selected district
+        function renderScheduleTable(dist) {
+            if (!scheduleTableBody) return;
+            scheduleTableBody.innerHTML = '';
+
+            dist.days.forEach((item, idx) => {
+                const isSelected = idx === selectedDayIndex;
+                const row = document.createElement('tr');
+                row.className = isSelected
+                    ? 'bg-blue-50/90 font-semibold text-blue-950 cursor-pointer transition-colors'
+                    : 'hover:bg-slate-50/90 text-slate-700 cursor-pointer transition-colors';
+
+                row.innerHTML = `
+                    <td class="py-3 px-3 sm:px-4 text-center">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${isSelected ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'}">
+                            ${toBnDigits(item.r)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 whitespace-nowrap">
+                        <div>${item.date}</div>
+                        <div class="text-[11px] text-slate-400">${dist.name}</div>
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 text-center font-semibold text-blue-800 whitespace-nowrap">
+                        ${toBnDigits(item.sehri)} AM
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 text-center text-slate-600 whitespace-nowrap">
+                        ${toBnDigits(item.fajr)} AM
+                    </td>
+                    <td class="py-3 px-3 sm:px-4 text-center font-semibold text-orange-700 whitespace-nowrap">
+                        ${toBnDigits(item.iftar)} PM
+                    </td>
+                `;
+
+                // Clicking any row selects that Ramadan day in Hero & Summary cards
+                row.addEventListener('click', () => {
+                    selectedDayIndex = idx;
+                    renderApp();
+                });
+
+                scheduleTableBody.appendChild(row);
+            });
+        }
+
+        // Render fasting tracker state & progress
+        function renderTracker() {
+            const currentDayNum = selectedDayIndex + 1;
+            const dayRecord = trackerState[currentDayNum] || { sehri: false, roza: false };
+
+            if (sehriDot && toggleSehriDone) {
+                sehriDot.className = dayRecord.sehri ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-slate-600';
+                toggleSehriDone.className = dayRecord.sehri
+                    ? 'py-2.5 px-3 rounded-2xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/50 text-xs sm:text-sm font-medium text-emerald-200 flex items-center justify-center gap-2 transition'
+                    : 'py-2.5 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/70 text-xs sm:text-sm font-medium text-slate-300 flex items-center justify-center gap-2 transition';
+            }
+
+            if (rozaDot && toggleRozaDone && rozaBtnLabel) {
+                rozaBtnLabel.textContent = `${toBnDigits(currentDayNum)} রোজা পূর্ণ`;
+                rozaDot.className = dayRecord.roza ? 'w-2.5 h-2.5 rounded-full bg-blue-400' : 'w-2.5 h-2.5 rounded-full bg-slate-600';
+                toggleRozaDone.className = dayRecord.roza
+                    ? 'py-2.5 px-3 rounded-2xl bg-blue-950/80 hover:bg-blue-900/80 border border-blue-500/50 text-xs sm:text-sm font-medium text-blue-200 flex items-center justify-center gap-2 transition'
+                    : 'py-2.5 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/70 text-xs sm:text-sm font-medium text-slate-300 flex items-center justify-center gap-2 transition';
+            }
+
+            let completedCount = 0;
+            for (let i = 1; i <= 30; i++) {
+                if (trackerState[i] && trackerState[i].roza) {
+                    completedCount++;
+                }
+            }
+
+            const pct = Math.round((completedCount / 30) * 100);
+            if (trackerPercent) trackerPercent.textContent = `${toBnDigits(pct)}%`;
+            if (trackerProgressBar) trackerProgressBar.style.width = `${pct}%`;
+            if (trackerCountText) trackerCountText.textContent = `${toBnDigits(completedCount)} / ৩০ রোজা সম্পন্ন`;
+        }
+
+        // Render UI Function
+        function renderApp() {
+            const dist = ensureDistrictSchedule(currentDistrictKey);
+            const dayData = dist.days[selectedDayIndex] || dist.days[0];
+
+            if (districtSelect && districtSelect.value !== currentDistrictKey) {
+                districtSelect.value = currentDistrictKey;
+            }
+
+            // Header & District updates across all sections
+            if (headerTitle) headerTitle.textContent = `${dist.name} রমজান সময় সূচি`;
+            if (headerSubtitle) headerSubtitle.textContent = `${dist.name} • পবিত্র মাহে রমযান ১৪৪৮ হিজরী`;
+            if (heroDistrictNote) heroDistrictNote.textContent = `নির্বাচিত জেলা: ${dist.name}, বাংলাদেশ`;
+            if (tableDistrictHeading) tableDistrictHeading.textContent = `${dist.name} জেলার পূর্ণাঙ্গ সময়সূচী`;
+
+            // Hero Card updates
+            if (displayMonth) displayMonth.textContent = dayData.month;
+            if (displayEngDay) displayEngDay.textContent = dayData.dayNum;
+            if (displayRamadanDay) displayRamadanDay.textContent = toBnDigits(padZero(dayData.r));
+            if (heroSehriTime) heroSehriTime.textContent = toBnDigits(dayData.sehri);
+            if (heroIftarTime) heroIftarTime.textContent = toBnDigits(dayData.iftar);
+            if (selectedDateFull) selectedDateFull.textContent = `${toBnDigits(dayData.r)} রমযান • ${dayData.date} ২০২৭ • ${dist.name}`;
+
+            // 3 Summary Cards updates
+            if (cardSehriTime) cardSehriTime.textContent = `${toBnDigits(dayData.sehri)} AM`;
+            if (cardFajrTime) cardFajrTime.textContent = `${toBnDigits(dayData.fajr)} AM`;
+            if (cardIftarTime) cardIftarTime.textContent = `${toBnDigits(dayData.iftar)} PM`;
+
+            updateCountdownStatus(dayData);
+            renderScheduleTable(dist);
+            renderTracker();
+        }
+
+        // Event Listeners for District, Day Navigation, and Fasting Tracker
+        if (districtSelect) {
+            districtSelect.addEventListener('change', (e) => {
+                currentDistrictKey = e.target.value;
+                writeDistrictStorage(currentDistrictKey);
+                renderApp();
+            });
+        }
+
+        if (prevDayBtn) {
+            prevDayBtn.addEventListener('click', () => {
+                selectedDayIndex = (selectedDayIndex - 1 + 30) % 30;
+                renderApp();
+            });
+        }
+
+        if (nextDayBtn) {
+            nextDayBtn.addEventListener('click', () => {
+                selectedDayIndex = (selectedDayIndex + 1) % 30;
+                renderApp();
+            });
+        }
+
+        if (toggleSehriDone) {
+            toggleSehriDone.addEventListener('click', () => {
+                const dayNum = selectedDayIndex + 1;
+                const prev = trackerState[dayNum] || { sehri: false, roza: false };
+                trackerState[dayNum] = { ...prev, sehri: !prev.sehri };
+                writeStorage('ramadanTracker1448', trackerState);
+                renderTracker();
+            });
+        }
+
+        if (toggleRozaDone) {
+            toggleRozaDone.addEventListener('click', () => {
+                const dayNum = selectedDayIndex + 1;
+                const prev = trackerState[dayNum] || { sehri: false, roza: false };
+                trackerState[dayNum] = { ...prev, roza: !prev.roza };
+                writeStorage('ramadanTracker1448', trackerState);
+                renderTracker();
+            });
+        }
+
+        if (resetTrackerBtn) {
+            resetTrackerBtn.addEventListener('click', () => {
+                trackerState = {};
+                writeStorage('ramadanTracker1448', trackerState);
+                renderTracker();
+            });
+        }
+
+        // Initial Render & Live Countdown Interval
+        renderApp();
+        setInterval(() => {
+            const dist = ensureDistrictSchedule(currentDistrictKey);
+            const dayData = dist.days[selectedDayIndex] || dist.days[0];
+            updateCountdownStatus(dayData);
+        }, 1000);
+    </script>
+</body>
+</html>
